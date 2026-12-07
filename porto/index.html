@@ -1,0 +1,2944 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Portofolio — Muhamad Afdhal Mukti</title>
+  <meta name="description" content="Portofolio Muhamad Afdhal Mukti, mahasiswa Teknik Informatika Institut Teknologi PLN. Pengalaman pengembangan website, jaringan komputer, dan proyek IoT berbasis Arduino.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23C6F04D' stroke='%23171717' stroke-width='6'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='700' font-size='28' text-anchor='middle' fill='%23171717'%3EAM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+  <style>
+    /* ==========================================================================
+       1. Design Tokens & Base
+       Tata letak: Neo-Brutalism editorial (garis 3px, bayangan solid, stiker).
+       ========================================================================== */
+    :root {
+      --bg: #F5F0E8;
+      --lime: #C6F04D;
+      --coral: #FF6B4A;
+      --purple: #A78BFA;
+      --ink: #171717;
+      --white: #FFFFFF;
+      --f-head: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+      --f-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+      --focus: var(--ink);
+      color-scheme: light;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-gutter: stable;
+    }
+
+    html.lock {
+      overflow: hidden;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--f-body);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      background: var(--white);
+      z-index: 60;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 8px;
+      z-index: 100;
+      background: var(--lime);
+      border: 3px solid var(--ink);
+      padding: 8px 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .skip:focus {
+      left: 16px;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+    }
+
+    main {
+      overflow-x: clip;
+    }
+
+    .mono {
+      font-family: var(--f-mono);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .ico {
+      width: 28px;
+      height: 28px;
+      display: block;
+      transition: transform 0.25s;
+    }
+
+    /* ==========================================================================
+       2. Buttons, Stickers & Labels
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font: 700 0.95rem var(--f-head);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--lime);
+      border: 3px solid var(--ink);
+      padding: 11px 20px;
+      min-height: 48px;
+      box-shadow: 5px 5px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+    }
+
+    .btn:not(:disabled):not([aria-disabled="true"]):hover {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .btn:not(:disabled):not([aria-disabled="true"]):active {
+      transform: translate(5px, 5px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+
+    .btn:disabled,
+    .btn[aria-disabled="true"] {
+      opacity: 0.55;
+      background: #D8D3CA;
+      cursor: not-allowed;
+      box-shadow: 5px 5px 0 rgba(23, 23, 23, 0.45);
+    }
+
+    .btn-white {
+      background: var(--white);
+    }
+
+    .btn-coral {
+      background: var(--coral);
+    }
+
+    .btn-purple {
+      background: var(--purple);
+    }
+
+    .btn-ink {
+      background: var(--ink);
+      color: var(--lime);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      min-height: 44px;
+      font-size: 0.85rem;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .hint {
+      display: block;
+      font: 500 0.75rem var(--f-mono);
+      margin-top: 8px;
+      color: var(--ink);
+    }
+
+    .stk {
+      display: inline-block;
+      font: 700 0.75rem var(--f-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border: 3px solid var(--ink);
+      padding: 5px 10px;
+      box-shadow: 4px 4px 0 var(--ink);
+      background: var(--white);
+      color: var(--ink);
+      transition: transform 0.15s;
+    }
+
+    .stk-lime {
+      background: var(--lime);
+    }
+
+    .stk-coral {
+      background: var(--coral);
+    }
+
+    .stk-purple {
+      background: var(--purple);
+    }
+
+    .stk-ink {
+      background: var(--ink);
+      color: var(--lime);
+    }
+
+    .stk:hover {
+      transform: rotate(0deg) scale(1.06);
+    }
+
+    .label {
+      display: inline-block;
+      font: 700 0.8rem var(--f-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--ink);
+      color: var(--white);
+      padding: 4px 12px;
+      transform: rotate(-2deg);
+    }
+
+    /* ==========================================================================
+       3. Header & Navigation
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      z-index: 50;
+      background: var(--white);
+      border-bottom: 4px solid var(--ink);
+      transition: box-shadow 0.2s;
+    }
+
+    .site-header.scrolled {
+      box-shadow: 0 6px 0 var(--ink);
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 64px;
+    }
+
+    .logo {
+      font: 700 1.4rem var(--f-head);
+      background: var(--lime);
+      border: 3px solid var(--ink);
+      padding: 0 10px;
+      text-decoration: none;
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: rotate(-3deg);
+      transition: transform 0.15s;
+    }
+
+    .logo:hover {
+      transform: rotate(2deg) scale(1.05);
+    }
+
+    .burger {
+      margin-left: auto;
+      width: 48px;
+      height: 48px;
+      background: var(--lime);
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      display: grid;
+      place-content: center;
+      gap: 5px;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+
+    .burger:active {
+      transform: translate(4px, 4px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+
+    .burger span {
+      display: block;
+      width: 22px;
+      height: 3px;
+      background: var(--ink);
+      transition: transform 0.25s, opacity 0.2s;
+    }
+
+    .burger[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    .burger[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .burger[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-bottom: 4px solid var(--ink);
+      padding: 12px max(16px, env(safe-area-inset-right, 0px)) 20px max(16px, env(safe-area-inset-left, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+    }
+
+    .menu.open {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    .menu a:not(.btn) {
+      position: relative;
+      padding: 12px;
+      font: 700 1rem var(--f-head);
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 3px solid transparent;
+    }
+
+    .menu a:not(.btn)::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 6px;
+      height: 3px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s;
+    }
+
+    .menu a:not(.btn):hover::after {
+      transform: scaleX(1);
+    }
+
+    .menu a[aria-current="true"] {
+      background: var(--lime);
+      border-color: var(--ink);
+    }
+
+    .menu .btn {
+      margin-top: 8px;
+      align-self: flex-start;
+    }
+
+    @media (min-width: 1000px) {
+      .burger {
+        display: none;
+      }
+
+      .menu {
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        margin-left: auto;
+        padding: 0;
+        border: 0;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        gap: 2px;
+        background: transparent;
+      }
+
+      .menu a:not(.btn) {
+        padding: 8px 12px;
+        font-size: 0.88rem;
+      }
+
+      .menu .btn {
+        margin: 0 0 0 12px;
+      }
+    }
+
+    /* ==========================================================================
+       4. Hero
+       ========================================================================== */
+    .hero {
+      padding-block: 40px 24px;
+      position: relative;
+      scroll-margin-top: 90px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero {
+        padding-top: 64px;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+        gap: 56px;
+      }
+    }
+
+    .kicker {
+      display: inline-block;
+      font: 700 0.8rem var(--f-mono);
+      background: var(--ink);
+      color: var(--lime);
+      padding: 6px 12px;
+      transform: rotate(-2deg);
+      margin: 0 0 20px;
+    }
+
+    .hero-title {
+      font: 700 clamp(1.9rem, 5.6vw, 4.2rem)/1.12 var(--f-head);
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin: 0 0 24px;
+    }
+
+    .hero-title .w {
+      display: inline-block;
+      margin-right: 0.22em;
+      animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      animation-delay: calc(var(--i) * 110ms);
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(40px) rotate(3deg);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .hl {
+      display: inline-block;
+      border: 3px solid var(--ink);
+      padding: 0 0.12em;
+      box-shadow: 0.07em 0.07em 0 var(--ink);
+    }
+
+    .hl-lime {
+      background: var(--lime);
+      transform: rotate(-1.5deg);
+    }
+
+    .hl-coral {
+      background: var(--coral);
+      transform: rotate(1.2deg);
+    }
+
+    .hl-purple {
+      background: var(--purple);
+      transform: rotate(-1deg);
+    }
+
+    .hero-desc {
+      font-size: 1.15rem;
+      max-width: 52ch;
+      margin: 0 0 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 20px;
+      align-items: flex-start;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 32px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .chips li {
+      font: 700 0.75rem var(--f-mono);
+      border: 2px solid var(--ink);
+      padding: 4px 10px;
+      background: var(--white);
+    }
+
+    .loc {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font: 700 0.85rem var(--f-mono);
+      margin-top: 16px;
+    }
+
+    .hero-visual {
+      position: relative;
+      max-width: 400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+    }
+
+    .photo {
+      margin: 0;
+      transform: rotate(3deg);
+      transition: transform 0.25s;
+      position: relative;
+      z-index: 2;
+    }
+
+    .photo:hover {
+      transform: rotate(-2deg) translate(-3px, -3px);
+    }
+
+    .photo-img {
+      aspect-ratio: 2 / 3;
+      background: var(--purple);
+      border-bottom: 3px solid var(--ink);
+      overflow: hidden;
+    }
+
+    .photo-img img,
+    .photo-img svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .photo figcaption {
+      padding: 10px 12px;
+      font: 700 0.8rem var(--f-mono);
+      background: var(--white);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .photo figcaption em {
+      font-style: normal;
+      opacity: 0.7;
+    }
+
+    .hero-visual .stk {
+      position: absolute;
+      z-index: 3;
+    }
+
+    .hero-visual .s1 {
+      top: 0;
+      left: 4px;
+      transform: rotate(-6deg);
+    }
+
+    .hero-visual .s2 {
+      bottom: 72px;
+      right: 4px;
+      transform: rotate(5deg);
+    }
+
+    .hero-visual .s3 {
+      bottom: 0;
+      left: 16px;
+      transform: rotate(-3deg);
+    }
+
+    .shape {
+      position: absolute;
+      z-index: 1;
+      border: 3px solid var(--ink);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .sh-circle {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: var(--coral);
+      top: -10px;
+      right: 4px;
+    }
+
+    .sh-square {
+      width: 54px;
+      height: 54px;
+      background: var(--lime);
+      bottom: 120px;
+      left: 0;
+      transform: rotate(14deg);
+      animation-delay: -2s;
+    }
+
+    .sh-tri {
+      width: 64px;
+      height: 64px;
+      border: 0;
+      top: 40%;
+      right: -4px;
+      animation-delay: -4s;
+    }
+
+    .float-label {
+      position: absolute;
+      z-index: 3;
+      font: 700 0.7rem var(--f-mono);
+      background: var(--ink);
+      color: var(--lime);
+      padding: 3px 8px;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .fl1 {
+      top: 22%;
+      left: 0;
+    }
+
+    .fl2 {
+      top: 58%;
+      right: 0;
+      animation-delay: -1.5s;
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+    }
+
+    @media (min-width: 520px) {
+      .hero-visual .s1 { left: -4px; }
+      .hero-visual .s2 { right: -4px; }
+      .sh-square { left: -14px; }
+      .sh-tri { right: -18px; }
+      .fl1 { left: -18px; }
+      .fl2 { right: -16px; }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        translate: 0 0;
+      }
+
+      50% {
+        translate: 0 -10px;
+      }
+    }
+
+    .scroll-ind {
+      display: flex;
+      justify-content: center;
+      padding: 40px 0 16px;
+    }
+
+    .scroll-ind a {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font: 700 0.75rem var(--f-mono);
+      letter-spacing: 0.1em;
+    }
+
+    .scroll-ind .dot {
+      width: 40px;
+      height: 40px;
+      border: 3px solid var(--ink);
+      background: var(--lime);
+      display: grid;
+      place-items: center;
+      animation: bounce 1.6s ease-in-out infinite;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(8px);
+      }
+    }
+
+    /* ==========================================================================
+       5. Section Layout & Scroll Reveal
+       ========================================================================== */
+    .sec {
+      padding-block: 72px;
+      scroll-margin-top: 80px;
+    }
+
+    .sec-head {
+      margin-bottom: 40px;
+    }
+
+    .sec-title {
+      font: 700 clamp(2rem, 6vw, 4rem)/1 var(--f-head);
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin: 18px 0 12px;
+      text-wrap: balance;
+    }
+
+    .sec-title mark {
+      background: var(--lime);
+      padding: 0 0.12em;
+      border: 3px solid var(--ink);
+      display: inline-block;
+      transform: rotate(-1deg);
+    }
+
+    .sec-sub {
+      font-size: 1.1rem;
+      max-width: 54ch;
+      margin: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.in) {
+        transform: translateY(28px) rotate(0.8deg);
+      }
+
+      .reveal {
+        transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        transition-delay: var(--d, 0ms);
+      }
+    }
+
+    /* ==========================================================================
+       7. Experience (Pengalaman)
+       ========================================================================== */
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .experience-card {
+      height: 100%;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+
+    .experience-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 11px 11px 0 var(--ink);
+    }
+
+    .experience-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .experience-date {
+      font: 700 0.72rem var(--f-mono);
+      background: var(--lime);
+      border: 2px solid var(--ink);
+      padding: 4px 8px;
+    }
+
+    .experience-card h3 {
+      font: 700 1.35rem/1.15 var(--f-head);
+      margin: 0;
+    }
+
+    .experience-place {
+      margin: -8px 0 0;
+      font-weight: 700;
+      opacity: 0.78;
+    }
+
+    .experience-card ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       8. About (Tentang)
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    .profile {
+      padding: 0;
+      transform: rotate(-1.5deg);
+      transition: transform 0.25s;
+    }
+
+    .profile:hover {
+      transform: rotate(1.5deg);
+    }
+
+    .profile-body {
+      padding: 16px 18px 20px;
+    }
+
+    .profile h3 {
+      font: 700 1.6rem/1.1 var(--f-head);
+      margin: 0 0 10px;
+      text-transform: uppercase;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pills li {
+      font: 700 0.72rem var(--f-mono);
+      border: 2px solid var(--ink);
+      padding: 3px 8px;
+      background: var(--lime);
+    }
+
+    .about-text {
+      padding: 28px;
+      position: relative;
+    }
+
+    .about-text p {
+      margin: 0 0 20px;
+      font-size: 1.1rem;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin: 0 0 24px;
+    }
+
+    .facts div {
+      border: 3px solid var(--ink);
+      padding: 10px 12px;
+      background: var(--bg);
+      min-width: 0;
+    }
+
+    .facts dt {
+      font: 700 0.7rem var(--f-mono);
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    .facts dd {
+      margin: 0;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .stickers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .stickers .stk:nth-child(1) { transform: rotate(-4deg); }
+    .stickers .stk:nth-child(2) { transform: rotate(3deg); }
+    .stickers .stk:nth-child(3) { transform: rotate(-2deg); }
+
+    .info-cards {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .info-card {
+      padding: 20px;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+      height: 100%;
+    }
+
+    .info-card:hover {
+      background: var(--c, var(--lime));
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0 var(--ink);
+    }
+
+    .info-card h3 {
+      font: 700 1rem var(--f-head);
+      text-transform: uppercase;
+      margin: 12px 0 6px;
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    .info-card:hover .ico,
+    .skill-head:hover .ico {
+      transform: rotate(-12deg) scale(1.15);
+    }
+
+    .about-left {
+      max-width: 420px;
+      width: 100%;
+      margin-inline: auto;
+    }
+
+    @media (min-width: 960px) {
+      .about-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 40px;
+        align-items: start;
+      }
+
+      .about-left {
+        grid-column: 1 / 5;
+        max-width: none;
+      }
+
+      .about-right {
+        grid-column: 5 / 13;
+        margin-top: 56px;
+      }
+    }
+
+    /* ==========================================================================
+       8. Projects (Proyek) & Modal
+       ========================================================================== */
+    .bento {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+    }
+
+    .cell {
+      display: flex;
+      min-width: 0;
+    }
+
+    .cell > .proj {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .proj {
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s, box-shadow 0.18s;
+      cursor: pointer;
+    }
+
+    .proj:hover {
+      transform: translate(3px, -3px);
+      box-shadow: 5px 11px 0 var(--ink);
+    }
+
+    .proj:active {
+      transform: translate(6px, 6px);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .proj-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-bottom: 3px solid var(--ink);
+      background: var(--lime);
+    }
+
+    .proj-media svg,
+    .proj-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .proj:hover .proj-media svg,
+    .proj:hover .proj-media img {
+      transform: scale(1.06);
+    }
+
+    .proj-media .no {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font: 700 1.6rem var(--f-head);
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0 12px;
+    }
+
+    .proj-media .ph {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      font: 700 0.62rem var(--f-mono);
+      background: var(--white);
+      border: 2px solid var(--ink);
+      padding: 2px 6px;
+    }
+
+    .proj-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .cat {
+      align-self: flex-start;
+      font: 700 0.72rem var(--f-mono);
+      text-transform: uppercase;
+      border: 3px solid var(--ink);
+      padding: 3px 8px;
+      background: var(--c, var(--lime));
+      transform: rotate(-1.5deg);
+    }
+
+    .proj h3 {
+      font: 700 clamp(1.25rem, 2.6vw, 1.7rem)/1.15 var(--f-head);
+      margin: 0;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+
+    .proj p {
+      margin: 0;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tag {
+      font: 700 0.72rem var(--f-mono);
+      border: 2px solid var(--ink);
+      padding: 3px 8px;
+      background: var(--white);
+      transition: background 0.12s, transform 0.12s;
+    }
+
+    .tag:hover {
+      background: var(--c, var(--lime));
+      transform: translate(-2px, -2px);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .tag-dash {
+      border-style: dashed;
+    }
+
+    .tag small {
+      font-weight: 500;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .c-lime { --c: var(--lime); }
+    .c-coral { --c: var(--coral); }
+    .c-purple { --c: var(--purple); }
+
+    .p-harmony .proj-media { background: var(--lime); }
+    .p-lan .proj-media { background: var(--coral); }
+    .p-gate .proj-media { background: var(--purple); }
+    .p-repair .proj-media { background: var(--lime); }
+
+    @media (min-width: 960px) {
+      .bento {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 40px;
+      }
+
+      .cell-1 {
+        grid-column: 1 / 8;
+        grid-row: 1 / 3;
+      }
+
+      .cell-2,
+      .cell-3 {
+        grid-column: 8 / 13;
+      }
+
+      .cell-4 {
+        grid-column: 1 / -1;
+      }
+
+      .cell-4 .proj {
+        flex-direction: row;
+      }
+
+      .cell-4 .proj-media {
+        width: 42%;
+        flex: none;
+        aspect-ratio: 16 / 10;
+        border-bottom: 0;
+        border-right: 3px solid var(--ink);
+      }
+
+      .cell-4 .proj-body {
+        padding: 24px 28px;
+      }
+
+      .cell-1 .proj-media {
+        aspect-ratio: auto;
+        flex: 1;
+        min-height: 300px;
+      }
+
+      .cell-1 .proj-media > svg,
+      .cell-1 .proj-media > img {
+        position: absolute;
+        inset: 0;
+      }
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: grid;
+      place-items: center;
+      padding:
+        max(12px, env(safe-area-inset-top, 0px))
+        max(12px, env(safe-area-inset-right, 0px))
+        max(12px, env(safe-area-inset-bottom, 0px))
+        max(12px, env(safe-area-inset-left, 0px));
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(23, 23, 23, 0.7);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .modal-panel {
+      position: relative;
+      width: 100%;
+      max-width: 860px;
+      max-height: 100%;
+      overflow: auto;
+      background: var(--bg);
+      border: 4px solid var(--ink);
+      box-shadow: 10px 10px 0 var(--ink);
+      padding: 24px;
+      opacity: 0;
+      transform: translateY(32px) rotate(-1deg) scale(0.97);
+      transition: opacity 0.25s, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .modal.open .modal-backdrop {
+      opacity: 1;
+    }
+
+    .modal.open .modal-panel {
+      opacity: 1;
+      transform: none;
+    }
+
+    .modal-top {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      display: flex;
+      justify-content: flex-end;
+      margin: -8px -8px 12px 0;
+      pointer-events: none;
+    }
+
+    .modal-close {
+      pointer-events: auto;
+      min-width: 48px;
+      padding: 8px 14px;
+      background: var(--coral);
+    }
+
+    .m-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .m-head .no {
+      font: 700 1.6rem var(--f-head);
+      background: var(--ink);
+      color: var(--lime);
+      padding: 0 12px;
+    }
+
+    .modal h2 {
+      font: 700 clamp(1.5rem, 4vw, 2.2rem)/1.1 var(--f-head);
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .m-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      margin: 20px 0;
+    }
+
+    .m-cols h3,
+    .m-docs h3 {
+      font: 700 0.8rem var(--f-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0 0 10px;
+      background: var(--ink);
+      color: var(--white);
+      display: inline-block;
+      padding: 2px 10px;
+    }
+
+    .m-cols ul.det {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: 6px;
+    }
+
+    .m-box {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      padding: 16px;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .docs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .doc {
+      margin: 0;
+      border: 3px solid var(--ink);
+      background: var(--white);
+    }
+
+    .doc img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .doc-ph {
+      aspect-ratio: 4 / 3;
+      display: grid;
+      place-items: center;
+      background: repeating-linear-gradient(135deg, var(--bg) 0 10px, #E8E1D3 10px 20px);
+      font: 700 2rem var(--f-head);
+    }
+
+    .doc figcaption {
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      border-top: 3px solid var(--ink);
+    }
+
+    .doc figcaption em {
+      font-style: normal;
+      font-family: var(--f-mono);
+      font-size: 0.7rem;
+      opacity: 0.7;
+    }
+
+    .m-foot {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    @media (min-width: 720px) {
+      .m-cols {
+        grid-template-columns: 1.2fr 1fr;
+      }
+
+      .modal-panel {
+        padding: 32px;
+      }
+    }
+
+    /* ==========================================================================
+       9. Skills (Keahlian)
+       ========================================================================== */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 32px;
+      align-items: start;
+    }
+
+    .skill {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      box-shadow: 7px 7px 0 var(--ink);
+      transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+    }
+
+    .skill:hover,
+    .skill.open {
+      background: var(--c);
+    }
+
+    .skill:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 10px 10px 0 var(--ink);
+    }
+
+    .skill-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      background: none;
+      border: 0;
+      padding: 18px 18px 8px;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+    }
+
+    .skill-h {
+      margin: 0;
+      font: inherit;
+    }
+
+    .skill-head .st {
+      display: block;
+      font: 700 1.2rem/1.15 var(--f-head);
+      text-transform: uppercase;
+    }
+
+    .skill-head small {
+      display: block;
+      font: 700 0.7rem var(--f-mono);
+      opacity: 0.75;
+    }
+
+    .skill-head .plus {
+      margin-left: auto;
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--ink);
+      background: var(--white);
+      position: relative;
+      flex: none;
+      transition: transform 0.25s;
+    }
+
+    .skill-head .plus::before,
+    .skill-head .plus::after {
+      content: "";
+      position: absolute;
+      background: var(--ink);
+      left: 50%;
+      top: 50%;
+      translate: -50% -50%;
+    }
+
+    .skill-head .plus::before {
+      width: 14px;
+      height: 3px;
+    }
+
+    .skill-head .plus::after {
+      width: 3px;
+      height: 14px;
+      transition: transform 0.25s;
+    }
+
+    .skill.open .plus {
+      transform: rotate(180deg);
+    }
+
+    .skill.open .plus::after {
+      transform: scaleY(0);
+    }
+
+    .skill .tags {
+      padding: 8px 18px 18px;
+    }
+
+    .skill .tag {
+      background: var(--white);
+    }
+
+    .skill-more {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+    }
+
+    .skill.open .skill-more {
+      grid-template-rows: 1fr;
+    }
+
+    .skill-more > div {
+      overflow: hidden;
+    }
+
+    .skill-more .inner {
+      border-top: 3px dashed var(--ink);
+      margin: 0 18px;
+      padding: 14px 0 18px;
+      font-size: 0.95rem;
+    }
+
+    .skill-more .inner p {
+      margin: 0 0 10px;
+    }
+
+    .skill-more .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-more .links button {
+      font: 700 0.75rem var(--f-mono);
+      background: var(--ink);
+      color: var(--lime);
+      border: 3px solid var(--ink);
+      padding: 6px 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .skill-more .links button:hover {
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       10. Education (Pendidikan)
+       ========================================================================== */
+    .edu {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      position: relative;
+      max-width: 880px;
+      margin-inline: auto;
+      transform: rotate(-0.6deg);
+    }
+
+    .edu-bind {
+      background: var(--coral);
+      border-right: 3px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      padding: 14px 0;
+    }
+
+    .edu-bind i {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 3px solid var(--ink);
+    }
+
+    .edu-main {
+      padding: 24px 20px 28px;
+      background: repeating-linear-gradient(to bottom, var(--white) 0 35px, #E4EBD0 35px 37px);
+    }
+
+    .edu-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-right: 96px;
+    }
+
+    .edu-main h3 {
+      font: 700 clamp(1.6rem, 4.5vw, 2.6rem)/1 var(--f-head);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+    }
+
+    .edu-rows {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      max-width: 520px;
+    }
+
+    .edu-rows div {
+      display: grid;
+      grid-template-columns: 130px minmax(0, 1fr);
+      gap: 10px;
+      align-items: baseline;
+    }
+
+    .edu-rows dt {
+      font: 700 0.72rem var(--f-mono);
+      text-transform: uppercase;
+    }
+
+    .edu-rows dd {
+      margin: 0;
+      font-weight: 700;
+      background: var(--white);
+      border: 2px solid var(--ink);
+      padding: 3px 10px;
+      overflow-wrap: anywhere;
+    }
+
+    .edu-rows dd.ph {
+      background: var(--lime);
+      border-style: dashed;
+      font-weight: 500;
+    }
+
+    .edu-sem {
+      position: absolute;
+      right: 16px;
+      top: -22px;
+      background: var(--purple);
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      padding: 6px 14px;
+      text-align: center;
+      transform: rotate(5deg);
+    }
+
+    .edu-sem span {
+      display: block;
+      font: 700 0.65rem var(--f-mono);
+    }
+
+    .edu-sem strong {
+      font: 700 2.4rem/1 var(--f-head);
+    }
+
+    @media (max-width: 520px) {
+      .edu-rows div {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .edu-sem {
+        top: -26px;
+      }
+    }
+
+    /* ==========================================================================
+       11. Contact (Kontak)
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+    }
+
+    @media (min-width: 960px) {
+      .contact-grid {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 56px;
+        align-items: center;
+      }
+    }
+
+    .clist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .crow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      padding: 12px 14px;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+
+    .crow:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .crow .k {
+      font: 700 0.72rem var(--f-mono);
+      text-transform: uppercase;
+      background: var(--c, var(--lime));
+      border: 2px solid var(--ink);
+      padding: 2px 8px;
+      min-width: 96px;
+      text-align: center;
+    }
+
+    .crow .v {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      font-weight: 700;
+    }
+
+    .crow .v.ph {
+      font-family: var(--f-mono);
+      font-size: 0.85rem;
+      font-weight: 500;
+      opacity: 0.7;
+    }
+
+    /* ==========================================================================
+       12. Footer & Toast
+       ========================================================================== */
+    .footer {
+      background: var(--ink);
+      color: var(--white);
+      border-top: 4px solid var(--ink);
+      padding-block: 56px 32px;
+      position: relative;
+      overflow: hidden;
+      --focus: var(--lime);
+      margin-top: 40px;
+    }
+
+    .f-big {
+      font: 700 clamp(5rem, 22vw, 14rem)/0.8 var(--f-head);
+      color: transparent;
+      -webkit-text-stroke: 3px var(--lime);
+      margin: 0 0 24px;
+      letter-spacing: -0.04em;
+    }
+
+    .f-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+    }
+
+    .footer h2 {
+      font: 700 1.2rem var(--f-head);
+      margin: 0 0 6px;
+      color: var(--lime);
+    }
+
+    .footer .tagline {
+      margin: 0;
+      color: #D9D5CC;
+    }
+
+    .footer h3 {
+      font: 700 0.75rem var(--f-mono);
+      text-transform: uppercase;
+      margin: 0 0 12px;
+      color: var(--coral);
+    }
+
+    .footer ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .footer a {
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      color: var(--lime);
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+    }
+
+    .footer .off {
+      opacity: 0.5;
+      font-family: var(--f-mono);
+      font-size: 0.85rem;
+    }
+
+    .f-bottom {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 3px solid #3A3A3A;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      translate: -50% 20px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 300;
+      background: var(--ink);
+      color: var(--lime);
+      border: 3px solid var(--lime);
+      padding: 10px 16px;
+      font: 700 0.85rem var(--f-mono);
+      transition: opacity 0.2s, translate 0.2s;
+      max-width: calc(100% - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      translate: -50% 0;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#konten">Lewati ke konten</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap bar">
+      <a class="logo" href="#beranda" aria-label="Muhamad Afdhal Mukti, kembali ke beranda">AM</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Buka menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="menu" id="menu" aria-label="Navigasi utama">
+        <a href="#beranda" data-spy="beranda">Beranda</a>
+        <a href="#tentang" data-spy="tentang">Tentang Saya</a>
+        <a href="#pengalaman" data-spy="pengalaman">Pengalaman</a>
+        <a href="#proyek" data-spy="proyek">Proyek</a>
+        <a href="#keahlian" data-spy="keahlian">Keahlian</a>
+        <a href="#pendidikan" data-spy="pendidikan">Pendidikan</a>
+        <a href="#kontak" data-spy="kontak">Kontak</a>
+        <a class="btn btn-sm btn-coral" href="#kontak">Hubungi Saya</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten">
+    <!-- HERO -->
+    <section class="hero" id="beranda">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">PORTOFOLIO PRIBADI — 2026</p>
+          <h1 class="hero-title">
+            <span class="w" style="--i:0">MUHAMAD</span>
+            <span class="w" style="--i:1"><span class="hl hl-lime">AFDHAL</span></span>
+            <span class="w" style="--i:2">MUKTI</span>
+          </h1>
+          <p class="hero-desc">Saya merupakan mahasiswa Teknik Informatika semester 5 di Institut Teknologi PLN yang memiliki ketertarikan pada pengembangan web, jaringan komputer, dan Internet of Things (IoT). Saya senang mengembangkan kemampuan melalui proyek nyata, mulai dari membangun website hingga instalasi jaringan dan perakitan perangkat berbasis Arduino.</p>
+          <div class="cta-row">
+            <a class="btn" href="#proyek">Lihat Proyek</a>
+            <div id="cvSlot"></div>
+          </div>
+          <ul class="chips" aria-label="Bidang">
+            <li>WEB DEVELOPMENT</li>
+            <li>NETWORKING</li>
+            <li>HARDWARE / IoT</li>
+          </ul>
+          <p class="loc">
+            <svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <path d="M8 17s6-5.2 6-9.5A6 6 0 0 0 2 7.5C2 11.8 8 17 8 17z"/>
+              <circle cx="8" cy="7.5" r="2"/>
+            </svg>
+            INDONESIA
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="shape sh-circle" aria-hidden="true"></div>
+          <div class="shape sh-square" aria-hidden="true"></div>
+          <svg class="shape sh-tri" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M32 4 L60 58 H4 Z" fill="#A78BFA" stroke="#171717" stroke-width="4" stroke-linejoin="miter"/>
+          </svg>
+          <span class="float-label fl1" aria-hidden="true">&lt;div/&gt;</span>
+          <span class="float-label fl2" aria-hidden="true">RJ45</span>
+          <figure class="photo card">
+            <div class="photo-img" data-photo></div>
+            <figcaption>
+              <span>MUHAMAD AFDHAL MUKTI</span>
+              <em id="photoNote">FOTO PROFIL · PLACEHOLDER</em>
+            </figcaption>
+          </figure>
+          <span class="stk stk-lime s1">MAHASISWA TEKNIK INFORMATIKA</span>
+          <span class="stk stk-coral s2">TECH ENTHUSIAST</span>
+          <span class="stk stk-purple s3">INDONESIA</span>
+        </div>
+      </div>
+
+      <div class="scroll-ind">
+        <a href="#tentang" aria-label="Gulir ke bagian Tentang Saya">
+          <span class="dot">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#171717" stroke-width="3" aria-hidden="true">
+              <path d="M8 2v11M3 9l5 5 5-5"/>
+            </svg>
+          </span>
+          GULIR
+        </a>
+      </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section class="sec" id="tentang">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="label">TENTANG SAYA</span>
+          <h2 class="sec-title">PROFIL <mark>SINGKAT</mark> SAYA.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-left reveal">
+            <article class="profile card">
+              <div class="photo-img" data-photo="about"></div>
+              <div class="profile-body">
+                <h3>Muhamad Afdhal Mukti</h3>
+                <ul class="pills">
+                  <li>TEKNIK INFORMATIKA</li>
+                  <li>SEMESTER 5</li>
+                  <li>INDONESIA</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div class="about-right reveal" style="--d:120ms">
+            <div class="about-text card">
+              <p>Saya merupakan mahasiswa Teknik Informatika semester 5 di Institut Teknologi PLN dengan IPK 3,6. Saya memiliki ketertarikan pada pengembangan web, jaringan komputer, dan Internet of Things (IoT). Saya senang mengembangkan kemampuan melalui proyek nyata, seperti membangun website Harmony House, melakukan instalasi jaringan LAN, dan merakit prototipe pendeteksi gerbang berbasis Arduino.</p>
+              <dl class="facts">
+                <div><dt>Nama lengkap</dt><dd>Muhamad Afdhal Mukti</dd></div>
+                <div><dt>Pendidikan</dt><dd>S1, sedang menempuh</dd></div>
+                <div><dt>Program studi</dt><dd>Teknik Informatika</dd></div>
+                <div><dt>Semester / IPK</dt><dd>5 / 3,6</dd></div>
+                <div><dt>Ketertarikan</dt><dd>Website, jaringan komputer, hardware dan IoT</dd></div>
+              </dl>
+              <div class="stickers">
+                <span class="stk stk-lime">TECH ENTHUSIAST</span>
+                <span class="stk stk-coral">MEMBANGUN HAL NYATA</span>
+                <span class="stk stk-purple">PENUH RASA INGIN TAHU</span>
+              </div>
+            </div>
+          </div>
+          <ul class="info-cards" id="infoCards"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENGALAMAN -->
+    <section class="sec" id="pengalaman">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="label">PENGALAMAN</span>
+          <h2 class="sec-title">PENGALAMAN <mark>DAN PRAKTIK</mark> SAYA.</h2>
+          <p class="sec-sub">Pengalaman organisasi, kegiatan laboratorium, dan penerapan keterampilan teknologi melalui proyek nyata.</p>
+        </div>
+
+        <div class="experience-grid">
+          <article class="experience-card card reveal">
+            <div class="experience-top">
+              <span class="cat c-lime">ASISTEN LABORATORIUM</span>
+              <span class="experience-date">2026–SEKARANG</span>
+            </div>
+            <h3>Asisten Laboratorium Multimedia</h3>
+            <p class="experience-place">Institut Teknologi PLN</p>
+            <ul>
+              <li>Membantu pelaksanaan kegiatan praktikum di Laboratorium Multimedia.</li>
+              <li>Mendampingi mahasiswa dalam penggunaan perangkat lunak dan fasilitas laboratorium.</li>
+              <li>Membantu memastikan kegiatan praktikum berjalan dengan tertib dan lancar.</li>
+            </ul>
+          </article>
+
+          <article class="experience-card card reveal" style="--d:80ms">
+            <div class="experience-top">
+              <span class="cat c-coral">KEPANITIAAN</span>
+              <span class="experience-date">2026</span>
+            </div>
+            <h3>Operator Webinar “The Human Touch”</h3>
+            <p class="experience-place">Panitia Webinar</p>
+            <ul>
+              <li>Mengoperasikan OBS Studio untuk mengatur tampilan selama webinar berlangsung.</li>
+              <li>Mengatur perpindahan scene dan transisi antarsegmen atau pembicara.</li>
+            </ul>
+          </article>
+
+          <article class="experience-card card reveal" style="--d:160ms">
+            <div class="experience-top">
+              <span class="cat c-purple">WEB DEVELOPMENT</span>
+              <span class="experience-date">PROYEK MANDIRI</span>
+            </div>
+            <h3>Pengembangan Website Harmony House</h3>
+            <p class="experience-place">Website Informasi Kontrakan</p>
+            <ul>
+              <li>Mengembangkan website sebagai media informasi dan promosi kontrakan Harmony House.</li>
+              <li>Menyusun halaman informasi, fasilitas, peraturan, dan kontak untuk memudahkan calon penyewa memperoleh informasi.</li>
+              <li>Mengatur tampilan website agar responsif dan mudah diakses melalui perangkat desktop maupun mobile.</li>
+            </ul>
+          </article>
+
+          <article class="experience-card card reveal" style="--d:240ms">
+            <div class="experience-top">
+              <span class="cat c-lime">COMPUTER NETWORKING</span>
+              <span class="experience-date">PROYEK PRAKTIK</span>
+            </div>
+            <h3>Instalasi Infrastruktur Jaringan LAN</h3>
+            <p class="experience-place">Kontrakan Harmony House</p>
+            <ul>
+              <li>Melakukan penarikan dan pemasangan kabel UTP untuk kebutuhan jaringan internet.</li>
+              <li>Memasang konektor RJ45 dan menghubungkan kabel ke perangkat jaringan.</li>
+              <li>Melakukan pengujian konektivitas serta troubleshooting untuk memastikan jaringan berfungsi.</li>
+            </ul>
+          </article>
+
+          <article class="experience-card card reveal" style="--d:320ms">
+            <div class="experience-top">
+              <span class="cat c-coral">INTERNET OF THINGS</span>
+              <span class="experience-date">PROYEK ARDUINO</span>
+            </div>
+            <h3>Sistem Pendeteksi Gerbang Berbasis Arduino</h3>
+            <p class="experience-place">Proyek Perakitan dan Pemrograman</p>
+            <ul>
+              <li>Merakit sistem pendeteksi kondisi gerbang menggunakan Magnetic Reed Switch dan mikrokontroler Arduino.</li>
+              <li>Mengintegrasikan modul MP3 Player untuk memberikan notifikasi suara ketika gerbang dibuka.</li>
+              <li>Melakukan pemrograman, pengujian sensor, dan troubleshooting rangkaian.</li>
+            </ul>
+          </article>
+
+          <article class="experience-card card reveal" style="--d:400ms">
+            <div class="experience-top">
+              <span class="cat c-purple">HARDWARE</span>
+              <span class="experience-date">LABORATORIUM</span>
+            </div>
+            <h3>Divisi Hardware Laboratorium Multimedia</h3>
+            <p class="experience-place">Institut Teknologi PLN</p>
+            <ul>
+              <li>Terlibat dalam kegiatan Divisi Hardware di Laboratorium Multimedia.</li>
+            </ul>
+          </article>
+
+          <article class="experience-card card reveal" style="--d:480ms">
+            <div class="experience-top">
+              <span class="cat c-coral">KEPANITIAAN</span>
+              <span class="experience-date">LKMM</span>
+            </div>
+            <h3>Panitia LKMM – Divisi PDD</h3>
+            <p class="experience-place">Publikasi, Dekorasi, dan Dokumentasi</p>
+            <ul>
+              <li>Bertanggung jawab dalam dokumentasi kegiatan selama acara LKMM berlangsung.</li>
+              <li>Mengambil foto dan video untuk merekam rangkaian kegiatan.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYEK -->
+    <section class="sec" id="proyek">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="label">PROYEK</span>
+          <h2 class="sec-title">PROYEK DAN <mark>KARYA</mark> SAYA.</h2>
+          <p class="sec-sub">Beberapa proyek yang pernah saya kerjakan di bidang teknologi.</p>
+        </div>
+        <div class="bento" id="projGrid"></div>
+      </div>
+    </section>
+
+    <!-- KEAHLIAN -->
+    <section class="sec" id="keahlian">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="label">KEAHLIAN</span>
+          <h2 class="sec-title">PERALATAN <mark>DIGITAL</mark> SAYA.</h2>
+          <p class="sec-sub">Klik tiap kategori untuk melihat proyek yang terkait.</p>
+        </div>
+        <div class="skills" id="skills"></div>
+      </div>
+    </section>
+
+    <!-- PENDIDIKAN -->
+    <section class="sec" id="pendidikan">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="label">PENDIDIKAN</span>
+          <h2 class="sec-title">PERJALANAN <mark>PENDIDIKAN.</mark></h2>
+        </div>
+        <div class="reveal">
+          <article class="edu card">
+            <div class="edu-bind" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="edu-main">
+              <div class="edu-top">
+                <span class="stk stk-lime">KARTU PENDIDIKAN</span>
+                <span class="stk stk-coral">SEDANG MENEMPUH PENDIDIKAN</span>
+              </div>
+              <h3>Teknik Informatika</h3>
+              <dl class="edu-rows">
+                <div><dt>Institusi</dt><dd id="uni">Institut Teknologi PLN</dd></div>
+                <div><dt>Program studi</dt><dd>Teknik Informatika</dd></div>
+                <div><dt>Jenjang</dt><dd>S1</dd></div>
+                <div><dt>Periode</dt><dd>2024–Sekarang</dd></div>
+                <div><dt>Semester</dt><dd>5</dd></div>
+                <div><dt>IPK</dt><dd>3,6</dd></div>
+                <div><dt>Pendidikan sebelumnya</dt><dd>SMK Letis Indonesia 2 Pamulang</dd></div>
+                <div><dt>Periode SMK</dt><dd>2021–2024</dd></div>
+              </dl>
+            </div>
+            <div class="edu-sem" aria-hidden="true">
+              <span>SEMESTER</span>
+              <strong>5</strong>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section class="sec" id="kontak">
+      <div class="wrap contact-grid">
+        <div class="reveal">
+          <span class="label">KONTAK</span>
+          <h2 class="sec-title">ADA YANG INGIN <mark>DITANYAKAN?</mark></h2>
+          <p class="sec-sub">Silakan hubungi saya lewat kontak di bawah ini.</p>
+        </div>
+        <div class="reveal" style="--d:120ms">
+          <ul class="clist" id="clist"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p class="f-big" aria-hidden="true">AM</p>
+      <div class="f-grid">
+        <div>
+          <h2>AM — MUHAMAD AFDHAL MUKTI</h2>
+          <p class="tagline">Dirancang dengan rasa ingin tahu. Dibangun dengan tujuan.</p>
+        </div>
+        <nav aria-label="Navigasi footer">
+          <h3>Navigasi</h3>
+          <ul>
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#tentang">Tentang Saya</a></li>
+            <li><a href="#pengalaman">Pengalaman</a></li>
+            <li><a href="#proyek">Proyek</a></li>
+            <li><a href="#keahlian">Keahlian</a></li>
+            <li><a href="#pendidikan">Pendidikan</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h3>Media sosial</h3>
+          <ul id="fSocial"></ul>
+        </div>
+      </div>
+      <div class="f-bottom">
+        <span>© 2026 Muhamad Afdhal Mukti</span>
+        <button class="btn btn-sm" id="toTop" type="button">Kembali ke atas ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal detail proyek -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <div class="modal-top">
+        <button class="btn btn-sm modal-close" type="button" data-close aria-label="Tutup detail proyek">Tutup ✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+      document.documentElement.classList.add("js");
+
+      /* ========================================================================
+         Konfigurasi: isi nilai di sini ketika datanya sudah tersedia
+         ======================================================================== */
+      var CONFIG = {
+        CV_URL: "https://drive.google.com/file/d/1UkbvyxHmWbEAag9qLGadcF0z0wpadmYE/view?usp=sharing",          // tautan/path file CV (mis. "assets/cv/cv-afdhal.pdf" atau link Google Drive)
+        PROFILE_PHOTO: "assets/img/foto.jpeg",   // foto utama di Hero & Kartu Profil (mis. "assets/img/profil.jpg")
+        ABOUT_PHOTO: "",     // opsional: foto khusus untuk ID Card di bagian Tentang Saya (mis. "assets/img/idcard.jpg")
+        UNIVERSITY: "Institut Teknologi PLN",      // nama universitas
+        CONTACT: {
+          name: "Muhamad Afdhal Mukti",
+          gmail: "afdhalmukti3@gmail.com",
+          linkedin: "https://www.linkedin.com/in/muhamad-afdhal-mukti-5b5810395/",
+          instagram: "https://www.instagram.com/afdhal_mukti/"
+        }
+      };
+
+      /* ========================================================================
+         Data Portofolio
+         ======================================================================== */
+      var PROJECTS = [
+        {
+          id: "harmony",
+          no: "01",
+          color: "lime",
+          cat: "PENGEMBANGAN WEBSITE",
+          thumb: "web",
+          title: "Kontrakan Harmony House — Website Informasi Kontrakan",
+          desc: "Saya membuat website Harmony House untuk menampilkan informasi kontrakan, fasilitas, dan lokasi bagi calon penyewa.",
+          details: [
+            "Membuat website informasi kontrakan.",
+            "Menyusun halaman informasi kamar.",
+            "Menampilkan fasilitas dan informasi properti.",
+            "Membuat tampilan responsif.",
+            "Mengimplementasikan navigasi website.",
+            "Menerapkan optimasi SEO dasar."
+          ],
+          techLabel: "Teknologi",
+          tech: [
+            { t: "PHP" },
+            { t: "HTML" },
+            { t: "CSS" },
+            { t: "Bootstrap" },
+            { t: "MySQL" }
+          ],
+          url: "https://kontrakanharmonyhouse.biz.id/",
+          docs: [
+            "Screenshot halaman utama",
+            "Screenshot halaman informasi kontrakan"
+          ],
+          images: [
+            "assets/projects/WEB.png",
+            "assets/projects/web2.png"
+          ]
+        },
+        {
+          id: "lan",
+          no: "02",
+          color: "coral",
+          cat: "JARINGAN KOMPUTER",
+          thumb: "lan",
+          title: "Instalasi Infrastruktur Jaringan LAN",
+          desc: "Saya memasang jaringan LAN di kontrakan, mulai dari menarik kabel dan memasang konektor RJ45 sampai menghubungkan perangkat jaringan.",
+          details: [
+            "Melakukan penarikan kabel LAN.",
+            "Mengatur jalur distribusi kabel jaringan.",
+            "Menyiapkan koneksi Ethernet.",
+            "Melakukan pemasangan konektor RJ45.",
+            "Menghubungkan perangkat jaringan.",
+            "Mengatur instalasi jaringan untuk kebutuhan setiap kamar."
+          ],
+          techLabel: "Peralatan",
+          tech: [
+            { t: "Kabel UTP" },
+            { t: "Konektor RJ45" },
+            { t: "Router" },
+            { t: "Switch" },
+            { t: "Kabel Ethernet" }
+          ],
+          url: "",
+          docs: [
+            "Foto instalasi jaringan LAN (1)",
+            "Foto instalasi jaringan LAN (2)"
+          ],
+          images: [
+            "assets/img/LAN1.jpeg",
+            "assets/img/LAN2.jpeg"
+          ]
+        },
+        {
+          id: "gate",
+          no: "03",
+          color: "purple",
+          cat: "HARDWARE DAN IoT",
+          thumb: "gate",
+          title: "Sistem Pendeteksi Gerbang Berbasis Arduino",
+          desc: "Saya membuat prototipe pendeteksi kondisi gerbang menggunakan Arduino dan Magnetic Reed Switch, lalu mengintegrasikannya dengan modul MP3 Player sebagai pemberi notifikasi suara.",
+          details: [
+            "Membuat sistem pendeteksi kondisi gerbang.",
+            "Menggunakan Magnetic Reed Switch sebagai input untuk mendeteksi kondisi gerbang.",
+            "Mengintegrasikan sensor dengan Arduino.",
+            "Mengolah input dari sensor.",
+            "Menghubungkan MP3 Player sebagai keluaran suara.",
+            "Membuat prototype sistem berbasis perangkat keras."
+          ],
+          techLabel: "Komponen",
+          tech: [
+            { t: "Arduino" },
+            { t: "Magnetic Reed Switch" },
+            { t: "MP3 Player" },
+            { t: "Komponen elektronik pendukung" }
+          ],
+          url: "",
+          docs: [
+            "Foto prototype sistem sensor gerbang"
+          ],
+          images: [
+            "assets/img/sistem gerbang.jpeg"
+          ]
+        },
+        {
+          id: "repair",
+          no: "04",
+          color: "lime",
+          cat: "HARDWARE KOMPUTER",
+          thumb: "pc",
+          title: "Perakitan & Perbaikan Hardware Komputer",
+          desc: "Saya melakukan perakitan dan perbaikan PC atau laptop, termasuk pembersihan komponen, penggantian thermal paste, dan upgrade perangkat.",
+          details: [
+            "Melakukan pengecekan dan diagnosa kerusakan komponen.",
+            "Membersihkan komponen internal (kipas, heatsink, motherboard).",
+            "Mengganti thermal paste untuk menjaga suhu prosesor.",
+            "Melakukan upgrade dan pemasangan komponen (RAM, SSD/HDD, PSU).",
+            "Merakit dan merapikan kabel internal casing PC.",
+            "Menguji kestabilan sistem setelah perbaikan."
+          ],
+          techLabel: "Komponen & Peralatan",
+          tech: [
+            { t: "PC / Laptop" },
+            { t: "RAM & SSD" },
+            { t: "Thermal Paste" },
+            { t: "Obeng & Toolkit" },
+            { t: "Hardware Diagnostics" }
+          ],
+          url: "",
+          docs: [],
+          images: []
+        }
+      ];
+
+      var ICON = {
+        code: '<polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/><line x1="14" y1="4" x2="10" y2="20"/>',
+        db: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+        net: '<circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4M12 12l-5.5 4.5M12 12l5.5 4.5"/>',
+        chip: '<rect x="6" y="6" width="12" height="12"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+        term: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
+        book: '<path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M4 16a4 4 0 0 1 4-4h12"/>'
+      };
+
+      var INFO = [
+        { k: "code", c: "var(--lime)", t: "Pengembangan perangkat lunak", d: "Membangun website dan aplikasi lewat praktik langsung." },
+        { k: "net", c: "var(--coral)", t: "Jaringan komputer", d: "Instalasi dan pengaturan jaringan LAN." },
+        { k: "chip", c: "var(--purple)", t: "Hardware dan IoT", d: "Perbaikan hardware komputer serta merakit sistem berbasis Arduino dan sensor." },
+        { k: "book", c: "var(--lime)", t: "Selalu belajar", d: "Belajar teknologi dengan mencoba membangun sesuatu." }
+      ];
+
+      var SKILLS = [
+        {
+          id: "web",
+          icon: "code",
+          color: "var(--lime)",
+          name: "Pengembangan Website",
+          items: ["HTML", "CSS", "JavaScript", "PHP", "Bootstrap"],
+          rel: [{ id: "harmony", note: "HTML, CSS, PHP, Bootstrap" }]
+        },
+        {
+          id: "db",
+          icon: "db",
+          color: "var(--purple)",
+          name: "Database",
+          items: ["MySQL"],
+          rel: [{ id: "harmony", note: "MySQL" }]
+        },
+        {
+          id: "net",
+          icon: "net",
+          color: "var(--lime)",
+          name: "Jaringan Komputer",
+          items: ["Instalasi kabel LAN", "Penarikan kabel UTP", "Crimping RJ45"],
+          rel: [{ id: "lan", note: "Instalasi kabel LAN, RJ45, perangkat jaringan" }]
+        },
+        {
+          id: "hw",
+          icon: "chip",
+          color: "var(--purple)",
+          name: "Hardware dan IoT",
+          items: ["Arduino", "Magnetic Sensor", "Perbaikan Hardware PC", "Perakitan & Upgrade", "Integrasi perangkat keras"],
+          rel: [
+            { id: "gate", note: "Arduino, magnetic sensor, MP3 Player" },
+            { id: "repair", note: "Diagnosa, upgrade & perawatan hardware komputer" }
+          ]
+        },
+        {
+          id: "tools",
+          icon: "term",
+          color: "var(--coral)",
+          name: "Perangkat Pengembangan",
+          items: ["Visual Studio Code", "Git", "GitHub"],
+          rel: []
+        }
+      ];
+
+      /* ========================================================================
+         Utilitas
+         ======================================================================== */
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      function $(s, r) {
+        return (r || document).querySelector(s);
+      }
+
+      function $$(s, r) {
+        return Array.prototype.slice.call((r || document).querySelectorAll(s));
+      }
+
+      function ico(k) {
+        return (
+          '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+          'stroke-width="2.4" stroke-linecap="square" aria-hidden="true">' +
+          ICON[k] +
+          "</svg>"
+        );
+      }
+
+      function findP(id) {
+        for (var i = 0; i < PROJECTS.length; i++) {
+          if (PROJECTS[i].id === id) return PROJECTS[i];
+        }
+        return null;
+      }
+
+      var toastEl = $("#toast");
+      var toastTimer;
+
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2600);
+      }
+
+      function copyText(text, okMsg) {
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.cssText = "position:fixed;opacity:0;top:0;left:0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try {
+            ok = document.execCommand("copy");
+          } catch (e) {}
+          document.body.removeChild(ta);
+          toast(ok ? okMsg : "Gagal menyalin, salin secara manual");
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            toast(okMsg);
+          }, fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      /* ========================================================================
+         Hero: Foto, CV, dan Pendidikan
+         ======================================================================== */
+      var PHOTO_PH =
+        '<svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+        '<rect width="200" height="250" fill="#A78BFA"/>' +
+        '<circle cx="100" cy="95" r="42" fill="#F5F0E8" stroke="#171717" stroke-width="5"/>' +
+        '<path d="M28 250c0-52 32-80 72-80s72 28 72 80z" fill="#C6F04D" stroke="#171717" stroke-width="5"/>' +
+        "</svg>";
+
+      $$("[data-photo]").forEach(function (el) {
+        var slot = el.getAttribute("data-photo");
+        var src = (slot === "about" && CONFIG.ABOUT_PHOTO) ? CONFIG.ABOUT_PHOTO : CONFIG.PROFILE_PHOTO;
+        el.innerHTML = src
+          ? '<img src="' + esc(src) + '" alt="Foto Muhamad Afdhal Mukti" loading="lazy">'
+          : PHOTO_PH;
+      });
+
+      if (CONFIG.PROFILE_PHOTO) {
+        $("#photoNote").hidden = true;
+      }
+
+      $("#cvSlot").innerHTML = CONFIG.CV_URL
+        ? '<a class="btn btn-white" href="' + esc(CONFIG.CV_URL) + '" target="_blank" rel="noopener noreferrer">Unduh CV</a>'
+        : '<button class="btn btn-white" type="button" disabled aria-describedby="cvHint">Unduh CV</button>' +
+          '<span class="hint" id="cvHint">CV belum diunggah</span>';
+
+      if (CONFIG.UNIVERSITY) {
+        var uniEl = $("#uni");
+        uniEl.textContent = CONFIG.UNIVERSITY;
+        uniEl.classList.remove("ph");
+      }
+
+      /* ========================================================================
+         Tentang
+         ======================================================================== */
+      $("#infoCards").innerHTML = INFO.map(function (c, i) {
+        return (
+          '<li class="reveal" style="--d:' + (i * 80) + 'ms">' +
+          '<div class="info-card" style="--c:' + c.c + '">' +
+          ico(c.k) +
+          "<h3>" + esc(c.t) + "</h3>" +
+          "<p>" + esc(c.d) + "</p>" +
+          "</div></li>"
+        );
+      }).join("");
+
+      /* ========================================================================
+         Proyek
+         ======================================================================== */
+      var THUMBS = {
+        web:
+          '<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+          '<g stroke="#171717" stroke-width="4">' +
+          '<rect x="40" y="36" width="320" height="196" fill="#fff"/>' +
+          '<rect x="40" y="36" width="320" height="30" fill="#FF6B4A"/>' +
+          '<circle cx="60" cy="51" r="6" fill="#fff"/>' +
+          '<circle cx="80" cy="51" r="6" fill="#fff"/>' +
+          '<circle cx="100" cy="51" r="6" fill="#fff"/>' +
+          '<rect x="58" y="82" width="170" height="52" fill="#A78BFA"/>' +
+          '<rect x="244" y="82" width="98" height="52" fill="#C6F04D"/>' +
+          '<rect x="58" y="150" width="88" height="62" fill="#fff"/>' +
+          '<rect x="156" y="150" width="88" height="62" fill="#fff"/>' +
+          '<rect x="254" y="150" width="88" height="62" fill="#fff"/>' +
+          "</g></svg>",
+        lan:
+          '<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+          '<g stroke="#171717" stroke-width="4">' +
+          '<path d="M140 90L80 172M200 90V172M260 90L320 172" stroke-width="7" fill="none"/>' +
+          '<rect x="90" y="34" width="220" height="56" fill="#fff"/>' +
+          '<rect x="106" y="52" width="20" height="22" fill="#C6F04D"/>' +
+          '<rect x="136" y="52" width="20" height="22" fill="#C6F04D"/>' +
+          '<rect x="166" y="52" width="20" height="22" fill="#C6F04D"/>' +
+          '<rect x="196" y="52" width="20" height="22" fill="#C6F04D"/>' +
+          '<rect x="226" y="52" width="20" height="22" fill="#C6F04D"/>' +
+          '<rect x="256" y="52" width="20" height="22" fill="#C6F04D"/>' +
+          '<rect x="24" y="170" width="112" height="64" fill="#fff"/>' +
+          '<rect x="144" y="170" width="112" height="64" fill="#A78BFA"/>' +
+          '<rect x="264" y="170" width="112" height="64" fill="#fff"/>' +
+          "</g></svg>",
+        gate:
+          '<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+          '<g stroke="#171717" stroke-width="4">' +
+          '<path d="M230 100C260 100 250 90 270 90M230 150C260 150 250 160 270 160" fill="none" stroke-width="6"/>' +
+          '<rect x="40" y="56" width="190" height="130" fill="#C6F04D"/>' +
+          '<rect x="40" y="80" width="30" height="40" fill="#D9D9D9"/>' +
+          '<rect x="100" y="86" width="64" height="64" fill="#171717"/>' +
+          '<g fill="#171717" stroke="none">' +
+          '<rect x="60" y="62" width="8" height="10"/><rect x="80" y="62" width="8" height="10"/>' +
+          '<rect x="100" y="62" width="8" height="10"/><rect x="120" y="62" width="8" height="10"/>' +
+          '<rect x="140" y="62" width="8" height="10"/><rect x="160" y="62" width="8" height="10"/>' +
+          '<rect x="60" y="170" width="8" height="10"/><rect x="80" y="170" width="8" height="10"/>' +
+          '<rect x="100" y="170" width="8" height="10"/><rect x="120" y="170" width="8" height="10"/>' +
+          '<rect x="140" y="170" width="8" height="10"/>' +
+          "</g>" +
+          '<rect x="270" y="66" width="90" height="44" fill="#FF6B4A"/>' +
+          '<rect x="270" y="140" width="90" height="44" fill="#fff"/>' +
+          '<path d="M290 140v44M310 140v44M330 140v44" fill="none"/>' +
+          '<circle cx="90" cy="220" r="16" fill="#fff"/>' +
+          '<path d="M110 206h60v28h-60z" fill="#fff"/>' +
+          "</g></svg>",
+        pc:
+          '<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+          '<g stroke="#171717" stroke-width="4">' +
+          '<rect x="52" y="34" width="210" height="192" fill="#fff"/>' +
+          '<rect x="74" y="56" width="84" height="84" fill="#A78BFA"/>' +
+          '<rect x="94" y="76" width="44" height="44" fill="#171717"/>' +
+          '<rect x="176" y="56" width="16" height="96" fill="#FF6B4A"/>' +
+          '<rect x="202" y="56" width="16" height="96" fill="#FF6B4A"/>' +
+          '<rect x="228" y="56" width="16" height="96" fill="#FF6B4A"/>' +
+          '<rect x="74" y="162" width="170" height="40" fill="#C6F04D"/>' +
+          '<path d="M294 64v132M336 64v132" stroke-width="6"/>' +
+          '<rect x="282" y="42" width="24" height="32" fill="#FF6B4A"/>' +
+          '<circle cx="336" cy="54" r="18" fill="#A78BFA"/>' +
+          '<circle cx="336" cy="54" r="7" fill="#fff"/>' +
+          '<rect x="284" y="178" width="20" height="34" fill="#171717"/>' +
+          '<rect x="326" y="178" width="20" height="34" fill="#171717"/>' +
+          "</g></svg>"
+      };
+
+      function renderTags(tech) {
+        return tech.map(function (t) {
+          return (
+            '<li class="tag' + (t.note ? " tag-dash" : "") + '">' +
+            esc(t.t) +
+            (t.note ? " <small>(" + esc(t.note) + ")</small>" : "") +
+            "</li>"
+          );
+        }).join("");
+      }
+
+      function projCard(p, idx) {
+        var cover = p.images && p.images[0];
+        var hasDocs = p.docs && p.docs.length > 0;
+        var media = cover
+          ? '<img src="' + esc(cover) + '" alt="' + esc(p.title) + '" loading="lazy">'
+          : THUMBS[p.thumb] + (hasDocs ? '<span class="ph">ILUSTRASI · GANTI DENGAN FOTO ASLI</span>' : "");
+        var actions = p.url
+          ? '<a class="btn" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">Lihat Website ↗</a>' +
+            '<button class="btn btn-white" type="button" data-open="' + p.id + '">Detail Proyek</button>'
+          : (hasDocs
+            ? '<button class="btn" type="button" data-open="' + p.id + '" data-docs="1">Lihat Dokumentasi</button>' +
+              '<button class="btn btn-white" type="button" data-open="' + p.id + '">Detail Proyek</button>'
+            : '<button class="btn" type="button" data-open="' + p.id + '">Detail Proyek</button>');
+
+        return (
+          '<div class="cell cell-' + (idx + 1) + ' reveal" style="--d:' + (idx * 100) + 'ms">' +
+          '<article class="proj card c-' + p.color + " p-" + p.id + '" data-proj="' + p.id + '">' +
+          '<div class="proj-media">' + media + '<span class="no">' + p.no + "</span></div>" +
+          '<div class="proj-body">' +
+          '<span class="cat">' + esc(p.cat) + "</span>" +
+          "<h3>" + esc(p.title) + "</h3>" +
+          "<p>" + esc(p.desc) + "</p>" +
+          '<ul class="tags" aria-label="' + esc(p.techLabel) + '">' + renderTags(p.tech) + "</ul>" +
+          '<div class="actions">' + actions + "</div>" +
+          "</div></article></div>"
+        );
+      }
+
+      $("#projGrid").innerHTML = PROJECTS.map(projCard).join("");
+
+      /* ========================================================================
+         Modal Detail Proyek
+         ======================================================================== */
+      var modal = $("#modal");
+      var panel = $(".modal-panel", modal);
+      var mbody = $("#modalBody");
+      var lastFocus = null;
+      var closeTimer;
+
+      function modalHTML(p) {
+        var det = p.details.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("");
+        var docs = p.docs.map(function (d, i) {
+          var img = p.images && p.images[i];
+          return (
+            '<figure class="doc">' +
+            (img ? '<img src="' + esc(img) + '" alt="' + esc(d) + '" loading="lazy">' : '<div class="doc-ph" aria-hidden="true">+</div>') +
+            "<figcaption>" + esc(d) + (img ? "" : " <em>PLACEHOLDER</em>") + "</figcaption>" +
+            "</figure>"
+          );
+        }).join("");
+        var link = p.url
+          ? '<a class="btn" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">Lihat Website ↗</a>'
+          : "";
+
+        var docsSection = p.docs.length
+          ? '<div class="m-docs" id="modalDocs"><h3>Dokumentasi</h3><div class="docs">' + docs + "</div></div>"
+          : "";
+
+        return (
+          '<div class="m-head"><span class="no">' + p.no + '</span><span class="cat" style="--c:var(--' + p.color + ')">' + esc(p.cat) + "</span></div>" +
+          '<h2 id="modalTitle">' + esc(p.title) + "</h2>" +
+          "<p>" + esc(p.desc) + "</p>" +
+          '<div class="m-cols">' +
+          '<div><h3>Detail pengerjaan</h3><ul class="det">' + det + "</ul></div>" +
+          '<div class="m-box"><h3>' + esc(p.techLabel) + '</h3><ul class="tags">' + renderTags(p.tech) + "</ul></div>" +
+          "</div>" +
+          docsSection +
+          '<div class="m-foot">' + link + '<button class="btn btn-white" type="button" data-close>Tutup</button></div>'
+        );
+      }
+
+      function openProject(id, toDocs) {
+        var p = findP(id);
+        if (!p) return;
+        clearTimeout(closeTimer);
+        if (modal.hidden) lastFocus = document.activeElement;
+        mbody.innerHTML = modalHTML(p);
+        modal.hidden = false;
+        document.documentElement.classList.add("lock");
+        panel.scrollTop = 0;
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            modal.classList.add("open");
+          });
+        });
+        panel.focus({ preventScroll: true });
+        if (toDocs) {
+          setTimeout(function () {
+            var docsEl = $("#modalDocs", mbody);
+            if (docsEl) {
+              docsEl.scrollIntoView({ block: "start", behavior: reduce.matches ? "auto" : "smooth" });
+            }
+          }, 120);
+        }
+      }
+
+      function closeModal() {
+        if (modal.hidden) return;
+        modal.classList.remove("open");
+        clearTimeout(closeTimer);
+        closeTimer = setTimeout(function () {
+          modal.hidden = true;
+          document.documentElement.classList.remove("lock");
+          mbody.innerHTML = "";
+          if (lastFocus && lastFocus.focus) {
+            lastFocus.focus({ preventScroll: true });
+          }
+        }, reduce.matches ? 0 : 280);
+      }
+
+      modal.addEventListener("click", function (e) {
+        if (e.target.closest("[data-close]")) closeModal();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (modal.hidden) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeModal();
+          return;
+        }
+        if (e.key === "Tab") {
+          var focusables = $$('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]', panel);
+          if (!focusables.length) {
+            e.preventDefault();
+            return;
+          }
+          var first = focusables[0];
+          var last = focusables[focusables.length - 1];
+          if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      $("#projGrid").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-open]");
+        if (btn) {
+          openProject(btn.getAttribute("data-open"), btn.hasAttribute("data-docs"));
+          return;
+        }
+        if (e.target.closest("a, button")) return;
+        var card = e.target.closest("[data-proj]");
+        if (card) openProject(card.getAttribute("data-proj"), false);
+      });
+
+      /* ========================================================================
+         Keahlian
+         ======================================================================== */
+      $("#skills").innerHTML = SKILLS.map(function (s, i) {
+        var tags = s.items.map(function (t) { return '<li class="tag">' + esc(t) + "</li>"; }).join("");
+        var more = s.rel.length
+          ? "<p>Dipakai di proyek:</p>" +
+            '<div class="links">' +
+            s.rel.map(function (r) {
+              var p = findP(r.id);
+              var shortTitle = p.title.split(" — ")[0].split(" ").slice(0, 3).join(" ");
+              return '<button type="button" data-open="' + r.id + '">' + esc(p.no + " " + shortTitle) + " · " + esc(r.note) + "</button>";
+            }).join("") +
+            "</div>"
+          : "<p>Belum ada proyek terkait di portofolio ini.</p>";
+
+        return (
+          '<div class="reveal" style="--d:' + (i * 70) + 'ms">' +
+          '<article class="skill" style="--c:' + s.color + '">' +
+          '<h3 class="skill-h">' +
+          '<button class="skill-head" type="button" aria-expanded="false" aria-controls="sk-' + s.id + '">' +
+          ico(s.icon) +
+          '<span><span class="st">' + esc(s.name) + "</span><small>" + s.items.length + " keahlian</small></span>" +
+          '<span class="plus" aria-hidden="true"></span>' +
+          "</button></h3>" +
+          '<ul class="tags">' + tags + "</ul>" +
+          '<div class="skill-more" id="sk-' + s.id + '"><div><div class="inner">' + more + "</div></div></div>" +
+          "</article></div>"
+        );
+      }).join("");
+
+      $("#skills").addEventListener("click", function (e) {
+        var open = e.target.closest("[data-open]");
+        if (open) {
+          openProject(open.getAttribute("data-open"), false);
+          return;
+        }
+        var head = e.target.closest(".skill-head");
+        if (!head) return;
+        var card = head.closest(".skill");
+        var now = !card.classList.contains("open");
+        card.classList.toggle("open", now);
+        head.setAttribute("aria-expanded", now ? "true" : "false");
+      });
+
+      /* ========================================================================
+         Kontak
+         ======================================================================== */
+      var C = CONFIG.CONTACT;
+      var CROWS = [
+        { k: "Nama", key: "name", c: "var(--lime)", ph: "[nama belum diisi]", plain: true },
+        { k: "Gmail", key: "gmail", c: "var(--coral)", ph: "[gmail belum diisi]", copy: "Alamat Gmail disalin" },
+        { k: "LinkedIn", key: "linkedin", c: "var(--purple)", ph: "[tautan belum diisi]", link: true },
+        { k: "Instagram", key: "instagram", c: "var(--lime)", ph: "[tautan belum diisi]", link: true }
+      ];
+
+      $("#clist").innerHTML = CROWS.map(function (r) {
+        var v = C[r.key];
+        var action = "";
+        if (!r.plain) {
+          action = v
+            ? (r.link
+              ? '<a class="btn btn-sm btn-white" href="' + esc(v) + '" target="_blank" rel="noopener noreferrer">Buka ↗</a>'
+              : '<button class="btn btn-sm btn-white" type="button" data-copy="' + esc(v) + '" data-msg="' + esc(r.copy) + '">Salin</button>')
+            : '<button class="btn btn-sm btn-white" type="button" disabled>Belum diisi</button>';
+        }
+
+        return (
+          '<li class="crow" style="--c:' + r.c + '">' +
+          '<span class="k">' + r.k + "</span>" +
+          '<span class="v' + (v ? "" : " ph") + '">' + esc(v || r.ph) + "</span>" +
+          action +
+          "</li>"
+        );
+      }).join("");
+
+      $("#clist").addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-copy]");
+        if (btn) copyText(btn.getAttribute("data-copy"), btn.getAttribute("data-msg"));
+      });
+
+      $("#fSocial").innerHTML = CROWS.filter(function (r) {
+        return r.link || r.key === "gmail";
+      }).map(function (r) {
+        var v = C[r.key];
+        if (!v) return '<li class="off">' + r.k + " · belum diisi</li>";
+        var href = r.key === "gmail" ? "mailto:" + v : v;
+        return '<li><a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + r.k + " ↗</a></li>";
+      }).join("");
+
+      /* ========================================================================
+         Navigasi, Scroll Spy & Reveal
+         ======================================================================== */
+      var header = $("#siteHeader");
+      var menu = $("#menu");
+      var burger = $("#burger");
+
+      function setMenu(open) {
+        menu.classList.toggle("open", open);
+        burger.setAttribute("aria-expanded", open ? "true" : "false");
+        burger.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+      }
+
+      burger.addEventListener("click", function () {
+        setMenu(!menu.classList.contains("open"));
+      });
+
+      menu.addEventListener("click", function (e) {
+        if (e.target.closest("a")) setMenu(false);
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && menu.classList.contains("open")) {
+          setMenu(false);
+          burger.focus();
+        }
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth >= 1000) setMenu(false);
+      });
+
+      var spyMap = {
+        beranda: "beranda",
+        tentang: "tentang",
+        pengalaman: "pengalaman",
+        proyek: "proyek",
+        keahlian: "keahlian",
+        pendidikan: "pendidikan",
+        kontak: "kontak"
+      };
+
+      function setActive(id) {
+        $$("[data-spy]", menu).forEach(function (a) {
+          if (a.getAttribute("data-spy") === spyMap[id]) {
+            a.setAttribute("aria-current", "true");
+          } else {
+            a.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      setActive("beranda");
+
+      if ("IntersectionObserver" in window) {
+        var spy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) setActive(entry.target.id);
+          });
+        }, { rootMargin: "-35% 0px -60% 0px" });
+
+        Object.keys(spyMap).forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) spy.observe(el);
+        });
+
+        var rv = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              rv.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "0px 0px -8% 0px" });
+
+        $$(".reveal").forEach(function (el) {
+          rv.observe(el);
+        });
+      } else {
+        $$(".reveal").forEach(function (el) {
+          el.classList.add("in");
+        });
+      }
+
+      var ticking = false;
+
+      function onScroll() {
+        header.classList.toggle("scrolled", window.scrollY > 10);
+        if (window.scrollY < 40) {
+          setActive("beranda");
+        } else if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+          setActive("kontak");
+        }
+        ticking = false;
+      }
+
+      window.addEventListener("scroll", function () {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(onScroll);
+        }
+      }, { passive: true });
+
+      window.addEventListener("resize", onScroll);
+      onScroll();
+
+      $("#toTop").addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: reduce.matches ? "auto" : "smooth" });
+      });
+    })();
+  </script>
+</body>
+</html>
